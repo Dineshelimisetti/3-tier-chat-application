@@ -1,0 +1,48 @@
+apiVersion: apps/v1
+kind: Deployment
+
+metadata:
+  name: backend-deployment
+  namespace: chat-app
+
+spec:
+  replicas: 1
+
+  selector:
+    matchLabels:
+      app: backend
+
+  template:
+    metadata:
+      labels:
+        app: backend
+
+    spec:
+      containers:
+        - name: backend-container
+          image: dinesh12318610/chatback:latest
+
+          ports:
+            - containerPort: 5001
+
+          env:
+            - name: PORT
+              value: "5001"
+
+            - name: NODE_ENV
+              value: "production"
+
+            - name: MONGODB_URI
+              value: "mongodb://mongodb-service:27017/chatapp"
+
+            - name: JWT_SECRET
+              value: "your_jwt_secret_key"
+
+          resources:
+            requests:
+              cpu: "100m"
+              memory: "128Mi"
+
+            limits:
+              cpu: "500m"
+              memory: "512Mi"
